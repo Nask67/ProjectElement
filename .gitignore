@@ -16,3 +16,6 @@ Thumbs.db
 *.user
 *.pidb
 *.booproj
+
+# Unity build backup folders
+*_BackUpThisFolder_ButDontShipItWithYourGame/
