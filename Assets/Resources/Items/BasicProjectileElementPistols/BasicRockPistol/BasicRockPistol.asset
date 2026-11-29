@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: BasicRockPistol
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 1004
+  itemName: Basic Rock Pistol
+  itemType: 4
+  icon: {fileID: 1536373987, guid: 05342e69968e80241a962c9c77868515, type: 3}
+  itemPrefab: {fileID: 5966288581864633158, guid: e750d0bed5bc3c94585b1b82349686e9, type: 3}
+  helditemPrefab: {fileID: 991841923510209116, guid: 0dcbe38d8e467514c9b074b484c3fa84, type: 3}

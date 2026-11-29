@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: BasicLeggings
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 2007
+  itemName: Basic Leggings
+  itemType: 2
+  icon: {fileID: 1070503643, guid: dcd180f52970cfb429c614b6d4ae3016, type: 3}
+  itemPrefab: {fileID: 8654366115139964540, guid: 706f44071aa9d1149bab3ae1d6167fc2, type: 3}
+  helditemPrefab: {fileID: 2415669994579512836, guid: 99b99ce4b383d30499f61c159d456046, type: 3}

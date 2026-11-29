@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: BasicFirePistol
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 1001
+  itemName: Basic Fire Pistol
+  itemType: 4
+  icon: {fileID: -1534742859, guid: 54af2c1ff7a7e154097fb9687064e122, type: 3}
+  itemPrefab: {fileID: 5966288581864633158, guid: b846de015cb893644a2eb581602a0f85, type: 3}
+  helditemPrefab: {fileID: 991841923510209116, guid: 94c3e4ca9c9017844bfe84277cf84649, type: 3}

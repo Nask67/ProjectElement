@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: VineShooter
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 1007
+  itemName: Vine Shooter
+  itemType: 4
+  icon: {fileID: -8828445654301904929, guid: b835d8c7804c29a4e84b37243502cd22, type: 3}
+  itemPrefab: {fileID: 5966288581864633158, guid: 618e4d754518c6946b4cdef5e5896910, type: 3}
+  helditemPrefab: {fileID: 991841923510209116, guid: ca204456252a55f47a10788c6c150682, type: 3}

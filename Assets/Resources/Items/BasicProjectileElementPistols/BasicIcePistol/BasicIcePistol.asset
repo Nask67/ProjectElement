@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: BasicIcePistol
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 1002
+  itemName: Basic Ice Pistol
+  itemType: 4
+  icon: {fileID: -521791181, guid: 15dcfcf7f9c501a4eb1c9464354b77bc, type: 3}
+  itemPrefab: {fileID: 5966288581864633158, guid: eb735648252b87a42b33ce189e6b0c4c, type: 3}
+  helditemPrefab: {fileID: 991841923510209116, guid: 593dbbe738a4970409cf6e9f5427994f, type: 3}

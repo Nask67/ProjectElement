@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: Armor1Feet
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 2013
+  itemName: Basic Boots
+  itemType: 3
+  icon: {fileID: 78190966762949291, guid: ce9c4b3cff3ab72449ae627539a6e174, type: 3}
+  itemPrefab: {fileID: 6806031962179444973, guid: 2e76e39e0153fd64e9ae38904d3b4c00, type: 3}
+  helditemPrefab: {fileID: 9029954325325857895, guid: b0b8a79da4940f6479b08b01f1d4e2d7, type: 3}

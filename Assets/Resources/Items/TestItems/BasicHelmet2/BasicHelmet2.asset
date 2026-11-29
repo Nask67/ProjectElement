@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: BasicHelmet2
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 2001
+  itemName: Basic Helmet2
+  itemType: 0
+  icon: {fileID: -313314749, guid: f3519e3f9a3a7e24bb7ae738ea5db7fd, type: 3}
+  itemPrefab: {fileID: 6806031962179444973, guid: 21fd4ebe9b632214e86553258b7a1e53, type: 3}
+  helditemPrefab: {fileID: 7269721377523689418, guid: 46db5f94f19d37d4cac06f409b2cd594, type: 3}

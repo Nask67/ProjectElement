@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: BasicNaturePistol
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 1003
+  itemName: Basic Nature Pistol
+  itemType: 4
+  icon: {fileID: 2000028573, guid: 65168830e6468104488e9f71f513e7ba, type: 3}
+  itemPrefab: {fileID: 5966288581864633158, guid: c14469fa50417f74d81a7a17fbf9a730, type: 3}
+  helditemPrefab: {fileID: 991841923510209116, guid: 9e00dcf32c274324b91d6d4eb55259b3, type: 3}

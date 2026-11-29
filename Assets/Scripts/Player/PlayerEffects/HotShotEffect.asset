@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd04242d4f8a3944da72ed6c2d4432ef, type: 3}
+  m_Name: HotShotEffect
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEffectData
+  icon: {fileID: 302492284, guid: 830611e380fc9f342ab90561db2cad7e, type: 3}
+  title: Hot Shot
+  description: 'Give the ability to ignite enemies with fire attack
+
+'
+  modifiers:
+  - statToModify: 8
+    modifierValue: 10

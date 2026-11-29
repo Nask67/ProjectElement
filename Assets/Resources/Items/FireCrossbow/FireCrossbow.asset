@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4968af6821ba5a4fa3a33f75ce6f2bd, type: 3}
+  m_Name: FireCrossbow
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: 1005
+  itemName: FireCrossbow
+  itemType: 4
+  icon: {fileID: -1340774129, guid: 7a7425279ab123d4e8ebf3a9ab192fa2, type: 3}
+  itemPrefab: {fileID: 5966288581864633158, guid: d313753af11e23e4ca1b47ad9c80b0d6, type: 3}
+  helditemPrefab: {fileID: 991841923510209116, guid: 23b01a8ead5494049b6c74c9978ebecd, type: 3}
