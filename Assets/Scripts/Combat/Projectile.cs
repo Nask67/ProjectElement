@@ -113,7 +113,7 @@ public class Projectile : MonoBehaviour
         }
 
 
-        if (collision.gameObject.CompareTag("Ground") || rb.linearVelocity.magnitude <= 0.1f)
+        if (collision.gameObject.CompareTag("Ground") || rb.linearVelocity.magnitude <= 0.001f)
         {
             if (ownerPool != null)
                 ownerPool.ReturnProjectile(this);
@@ -175,6 +175,7 @@ public class Projectile : MonoBehaviour
         else
             Destroy(gameObject);
     }
+    
 
 
     public ElementType GetElement()

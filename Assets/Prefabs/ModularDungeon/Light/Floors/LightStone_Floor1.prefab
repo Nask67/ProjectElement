@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 258503788774979316}
   - component: {fileID: 3803565514541088285}
   - component: {fileID: 6781806351323020304}
-  - component: {fileID: 1834713784445347346}
+  - component: {fileID: -7727923867937514514}
   m_Layer: 0
   m_Name: LightStone_Floor1
   m_TagString: Ground
@@ -92,7 +92,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1834713784445347346
+--- !u!65 &-7727923867937514514
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -112,4 +112,4 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.04, y: 0.03999999, z: 0.00057658897}
-  m_Center: {x: 0, y: 0.00000047683716, z: 0.00028829448}
+  m_Center: {x: 0, y: 0, z: 0.00028829448}

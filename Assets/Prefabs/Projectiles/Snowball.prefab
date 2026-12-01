@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 2701077743469753249}
   - component: {fileID: 8566118184912707508}
   - component: {fileID: 6862078633840596756}
-  - component: {fileID: 8067261888780310599}
   - component: {fileID: 1256901217081387186}
   - component: {fileID: 2638544503034859400}
+  - component: {fileID: -8373535751002136435}
   m_Layer: 7
   m_Name: Snowball
   m_TagString: Projectile
@@ -94,27 +94,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8067261888780310599
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323142433293090661}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.3334844, y: 0.32416534, z: 0.35681152}
-  m_Center: {x: -0.011652589, y: -0.00233078, z: 0}
 --- !u!114 &1256901217081387186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,7 +139,30 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
+--- !u!136 &-8373535751002136435
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 323142433293090661}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.22
+  m_Height: 0.30386394
+  m_Direction: 1
+  m_Center: {x: -0.0015140176, y: 0.0028689206, z: 0}
 --- !u!1001 &5066492896418589506
 PrefabInstance:
   m_ObjectHideFlags: 0

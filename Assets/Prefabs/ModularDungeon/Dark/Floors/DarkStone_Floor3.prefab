@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3474036942039127923}
   - component: {fileID: 4004821651831102607}
   - component: {fileID: 7532952287630853724}
-  - component: {fileID: 1652555962842751826}
+  - component: {fileID: 2916748395766020395}
   m_Layer: 0
   m_Name: DarkStone_Floor3
   m_TagString: Ground
@@ -92,7 +92,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1652555962842751826
+--- !u!65 &2916748395766020395
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -112,4 +112,4 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.04, y: 0.03999999, z: 0.00057487044}
-  m_Center: {x: 0, y: 0.00000047683716, z: 0.00028743522}
+  m_Center: {x: 0, y: 0, z: 0.00028743522}
