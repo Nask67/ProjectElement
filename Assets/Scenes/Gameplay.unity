@@ -129369,7 +129369,7 @@ PrefabInstance:
     - target: {fileID: 1927100065726060499, guid: e29bfce7a647bb443a34d26f6397b582, type: 3}
       propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
       value: 
-      objectReference: {fileID: 5015508415737888774}
+      objectReference: {fileID: 0}
     - target: {fileID: 1927100065726060499, guid: e29bfce7a647bb443a34d26f6397b582, type: 3}
       propertyPath: m_LODs.Array.data[2].renderers.Array.data[0].renderer
       value: 
@@ -129811,11 +129811,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1639936161570912614, guid: 7c9ef58916260ee469fc357f5a426a5c, type: 3}
   m_PrefabInstance: {fileID: 4025213111535537563}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &5015508415737888774 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1643407643021571975, guid: e29bfce7a647bb443a34d26f6397b582, type: 3}
-  m_PrefabInstance: {fileID: 2420287297230514803}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5098152783855767637 stripped
 GameObject:
