@@ -1,8 +1,5 @@
-using System;
-using Unity.VisualScripting;
-using UnityEditor;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Audio;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -31,9 +28,17 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float maxGroundAngle = 45f;
 
-    private Vector3 groundNormal;      
-    private Vector3 bestNormal;        
-    private bool touchingGround;        
+    private Vector3 groundNormal;
+    private Vector3 bestNormal;
+    private bool touchingGround;
+
+    // All wall-like contacts (steeper than maxGroundAngle) collected during the last physics step.
+    // Kept separate from the ground normal so a wall touching while standing on the floor is still detected.
+    private readonly List<Vector3> wallNormals = new List<Vector3>(8);
+    private const int MaxWallContacts = 8;
+
+    private PhysicsMaterial playerMaterial;
+    private bool frictionEnabled = true;
 
 
 
@@ -56,8 +61,39 @@ public class PlayerMovement : MonoBehaviour
 
 
     void Awake()
-    {   
+    {
         rb = GetComponent<Rigidbody>();
+        SetupFrictionMaterial();
+    }
+
+
+    private void SetupFrictionMaterial()
+    {
+        playerMaterial = new PhysicsMaterial("PlayerMaterial");
+        playerMaterial.frictionCombine = PhysicsMaterialCombine.Minimum;
+        SetFriction(true);
+
+        foreach (Collider col in GetComponentsInChildren<Collider>())
+        {
+            if (!col.isTrigger)
+                col.sharedMaterial = playerMaterial;
+        }
+    }
+
+    private void SetFriction(bool enabled)
+    {
+        frictionEnabled = enabled;
+
+        // 1 with Minimum combine means "use whatever friction the other surface has".
+        float value = enabled ? 1f : 0f;
+        playerMaterial.dynamicFriction = value;
+        playerMaterial.staticFriction = value;
+    }
+
+    private void UpdateFriction()
+    {
+        if (isGrounded != frictionEnabled)
+            SetFriction(isGrounded);
     }
 
     void LateUpdate()
@@ -83,7 +119,7 @@ public class PlayerMovement : MonoBehaviour
                 HandleJump();
             }
 
-            
+
         }
 
         UpdateWalkSound();
@@ -92,6 +128,7 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         UpdateGroundState();
+        UpdateFriction();
         HandleLanding();
 
 
@@ -117,7 +154,9 @@ public class PlayerMovement : MonoBehaviour
             vel.z = 0;
             rb.linearVelocity = vel;
         }
-        
+
+        // Wall contacts are refilled by OnCollision* during the next physics step.
+        wallNormals.Clear();
     }
 
     void HandleMovent()
@@ -137,11 +176,19 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 velocity = moveDir * currentSpeed;
 
-        if (isOnSteepSurface)
+        // Remove the part of the movement that pushes into any wall / steep surface.
+        // Sideways movement along the wall is kept, and with zero friction gravity slides the player down.
+        for (int i = 0; i < wallNormals.Count; i++)
         {
-            Vector3 uphill = new Vector3(-groundNormal.x, 0f, -groundNormal.z).normalized;
-            float climb = Vector3.Dot(velocity, uphill);
-            if (climb > 0f) velocity -= uphill * climb;  
+            Vector3 flatNormal = new Vector3(wallNormals[i].x, 0f, wallNormals[i].z);
+
+            if (flatNormal.sqrMagnitude < 0.0001f) continue;
+
+            flatNormal.Normalize();
+
+            float into = Vector3.Dot(velocity, flatNormal); // negative = moving into the wall
+            if (into < 0f)
+                velocity -= flatNormal * into;
         }
 
         velocity.y = rb.linearVelocity.y;
@@ -164,13 +211,13 @@ public class PlayerMovement : MonoBehaviour
 
         jumpVelocity.y = jumpForce;
 
-        rb.linearVelocity = jumpVelocity; 
+        rb.linearVelocity = jumpVelocity;
 
         isGrounded = false;
 
         canJump = false;
-        
-        if(jumpSound != null) 
+
+        if (jumpSound != null)
             SoundFxManager.instance.PlaySoundEffect(jumpSound, transform, 0.5f);
 
     }
@@ -181,7 +228,7 @@ public class PlayerMovement : MonoBehaviour
             lastFallSpeed = -rb.linearVelocity.y; // positive when falling
 
         if (!wasGrounded && isGrounded && lastFallSpeed >= minFallSpeed && landSound != null)
-            SoundFxManager.instance.PlaySoundEffect(landSound,transform,0.5f);
+            SoundFxManager.instance.PlaySoundEffect(landSound, transform, 0.5f);
 
         wasGrounded = isGrounded;
     }
@@ -250,9 +297,9 @@ public class PlayerMovement : MonoBehaviour
                 isMovingOnGround = false;
         }
 
-        if(GameManager.IsGamePaused || !GameManager.IsGameActive)
+        if (GameManager.IsGamePaused || !GameManager.IsGameActive)
         {
-            if(walkSound != null)
+            if (walkSound != null)
                 walkSound.enabled = false;
 
             if (runningSound != null)
@@ -267,18 +314,32 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
+    // OnCollisionStay doesn't fire on the very first contact step, so Enter feeds the same logic.
+    private void OnCollisionEnter(Collision collision)
+    {
+        OnCollisionStay(collision);
+    }
+
     private void OnCollisionStay(Collision collision)
     {
         if (!collision.gameObject.CompareTag("Ground")) return;
 
+        // A surface is a wall when its normal points up less than the max ground angle allows.
+        float wallMaxNormalY = Mathf.Cos(maxGroundAngle * Mathf.Deg2Rad);
+
         for (int i = 0; i < collision.contactCount; i++)
         {
             Vector3 n = collision.GetContact(i).normal;
+
             if (!touchingGround || n.y > bestNormal.y)
             {
                 bestNormal = n;
                 touchingGround = true;
             }
+
+            // n.y > -0.3f ignores ceilings
+            if (n.y < wallMaxNormalY && n.y > -0.3f && wallNormals.Count < MaxWallContacts)
+                wallNormals.Add(n);
         }
     }
 
@@ -299,7 +360,7 @@ public class PlayerMovement : MonoBehaviour
             canJump = false;
         }
 
-        touchingGround = false;  
+        touchingGround = false;
     }
 
 }

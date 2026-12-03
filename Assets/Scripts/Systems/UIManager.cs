@@ -177,45 +177,57 @@ public class UIManager : MonoBehaviour
 
     public void UpdateModifierUIsData()
     {
-        isWaitingForModifierSelection = true;
-
-        foreach (ModifierUI modifierUI in modifierUIs)
+        if (modifierUIs.Length != 0)
         {
-            modifierUI.SetData(playerEffectsData[UnityEngine.Random.Range(0, playerEffectsData.Length)]);
+            isWaitingForModifierSelection = true;
+
+            foreach (ModifierUI modifierUI in modifierUIs)
+            {
+                modifierUI.SetData(playerEffectsData[UnityEngine.Random.Range(0, playerEffectsData.Length)]);
+            }
         }
     }
 
     public void UpdateUIOnEffectSelected(bool isSelected)
     {
-        if (!isSelected) return;
+        if (modifierUIs.Length != 0)
+        {
+            if (!isSelected) return;
 
-        isWaitingForModifierSelection = false;
+            isWaitingForModifierSelection = false;
 
-        HideModifierUI();
+            HideModifierUI();
+        }
     }
 
 
 
     private void HideModifierUI()
     {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
-
-        foreach (ModifierUI modifierUI in modifierUIs)
+        if (modifierUIs.Length != 0)
         {
-            modifierUI.gameObject.SetActive(false);
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
+
+            foreach (ModifierUI modifierUI in modifierUIs)
+            {
+                modifierUI.gameObject.SetActive(false);
+            }
         }
     }
 
     private void ShowModifierUI()
     {
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.lockState = CursorLockMode.None;
-
-        foreach (ModifierUI modifierUI in modifierUIs)
+        if (modifierUIs.Length != 0)
         {
-            modifierUI.gameObject.SetActive(true);
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.lockState = CursorLockMode.None;
+
+            foreach (ModifierUI modifierUI in modifierUIs)
+            {
+                modifierUI.gameObject.SetActive(true);
+            }
         }
     }
 

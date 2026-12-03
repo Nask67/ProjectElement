@@ -234,8 +234,8 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5973823
-  m_Height: 1.5999999
+  m_Radius: 0.89
+  m_Height: 1.88
   m_Direction: 1
   m_Center: {x: 0, y: 0.30157042, z: 0.061256528}
 --- !u!54 &2569155297497524568
@@ -299,6 +299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   hurtSound: {fileID: 8300000, guid: 0233f328f07e8ce4cb48ae093a47e027, type: 3}
   hurtSoundVolume: 0.5
+  deathParticle: {fileID: 0}
   maxHealth: 200
   currentHealth: 0
   healthbar: {fileID: 0}
